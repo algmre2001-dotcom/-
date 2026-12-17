@@ -79,7 +79,9 @@ class MainActivity : ComponentActivity() {
                     )
                     request.deny()
                 } else {
-                    runOnUiThread { request.grant(request.resources) }
+                    runOnUiThread {
+                        request.grant(request.resources.map { it }.toTypedArray())
+                    }
                 }
             }
 
@@ -158,14 +160,6 @@ class MainActivity : ComponentActivity() {
             return
         }
         super.onActivityResult(requestCode, resultCode, data)
-    }
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     override fun onBackPressed() {
